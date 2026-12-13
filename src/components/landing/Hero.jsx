@@ -1,6 +1,11 @@
 import "../../styles/landing/Hero.css";
+import { Link } from "react-router-dom";
+import { useTheme } from "../../context/ThemeContext";
 
-function Hero({ isDark }) {
+
+function Hero() {
+  const { isDark, setIsDark } = useTheme();
+
   return (
     <section className="hero">
       <video
@@ -20,7 +25,7 @@ function Hero({ isDark }) {
         loop
         playsInline
       >
-        <source src="/videos/HeroDark.mp4" type="video/mp4" />
+        <source src="https://res.cloudinary.com/faxly6vc/video/upload/v1787239805/atlas_light.mp4" type="video/mp4" />
       </video>
 
       <div className="hero-overlay"></div>
@@ -35,9 +40,9 @@ function Hero({ isDark }) {
           Train with purpose, Track your progress, Become stronger.
         </p>
 
-        <button className="hero-cta">
+        <Link to="/auth" className="hero-cta">
           Start Your Journey <span>→</span>
-        </button>
+        </Link>
       </div>
     </section>
   );

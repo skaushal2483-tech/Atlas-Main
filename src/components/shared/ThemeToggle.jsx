@@ -1,16 +1,12 @@
-import { useState } from "react";
 import "../../styles/shared/ThemeToggle.css";
+import {useTheme} from "../../context/ThemeContext"
 
 function ThemeToggle() {
-  const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains("dark")
-  );
+  const { isDark, setIsDark } = useTheme();
+
 
   function handleThemeToggle() {
-    const nextTheme = !isDark;
-
-    setIsDark(nextTheme);
-    document.documentElement.classList.toggle("dark", nextTheme);
+    setIsDark(!isDark);
   }
 
   return (

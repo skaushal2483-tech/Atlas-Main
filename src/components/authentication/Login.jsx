@@ -1,7 +1,15 @@
 import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+
 import "../../styles/authentication/Login.css";
 
 function Login({ onSwitch }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTo =
+    location.state?.from?.pathname || "/dashboard";
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -14,19 +22,19 @@ function Login({ onSwitch }) {
   function handleChange(event) {
     const { name, value } = event.target;
 
-    setFormData({
-      ...formData,
+    setFormData((previous) => ({
+      ...previous,
       [name]: value,
-    });
+    }));
 
-    setErrors({
-      ...errors,
+    setErrors((previous) => ({
+      ...previous,
       [name]: "",
       submit: "",
-    });
+    }));
   }
 
-  function handleSubmit(event) {
+  function handleLogin(event) {
     event.preventDefault();
 
     const email = formData.email.trim().toLowerCase();
@@ -55,11 +63,22 @@ function Login({ onSwitch }) {
       setErrors({
         submit: "No account found. Please sign up first.",
       });
-
       return;
     }
 
-    const user = JSON.parse(storedUser);
+    let user;
+
+    try {
+      user = JSON.parse(storedUser);
+    } catch (error) {
+      console.error("Failed to read saved account:", error);
+
+      setErrors({
+        submit: "Unable to read your account. Please sign up again.",
+      });
+
+      return;
+    }
 
     if (
       user.email !== email ||
@@ -68,7 +87,6 @@ function Login({ onSwitch }) {
       setErrors({
         submit: "Incorrect email or password.",
       });
-
       return;
     }
 
@@ -82,29 +100,22 @@ function Login({ onSwitch }) {
       })
     );
 
-    setFormData({
-      email: "",
-      password: "",
-    });
-
     setErrors({});
 
-    console.log("Login successful");
+    navigate(redirectTo, { replace: true });
   }
 
   return (
     <section className="login-card">
-
       <h1 className="login-title">
         Train. Track. <span>Improve.</span>
       </h1>
 
       <form
         className="login-form"
-        onSubmit={handleSubmit}
+        onSubmit={handleLogin}
         noValidate
       >
-
         <div className="login-field">
           <input
             id="login-email"
@@ -148,12 +159,11 @@ function Login({ onSwitch }) {
         )}
 
         <button
-          className="login-submit"
           type="submit"
+          className="login-submit"
         >
           Login
         </button>
-
       </form>
 
       <div className="login-switch">
@@ -166,7 +176,6 @@ function Login({ onSwitch }) {
           Sign up
         </button>
       </div>
-
     </section>
   );
 }

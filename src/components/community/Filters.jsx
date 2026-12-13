@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "../../styles/community/Filters.css";
 
-function Filters() {
+function Filters({ activeFilter, setActiveFilter }) {
   const filters = [
     "All",
     "Bodybuilding",
@@ -9,7 +9,6 @@ function Filters() {
     "Motivation",
   ];
 
-  const [activeFilter, setActiveFilter] = useState("All");
   const [isOpen, setIsOpen] = useState(false);
 
   const handleFilterSelect = (filter) => {
@@ -19,13 +18,11 @@ function Filters() {
 
   return (
     <div className="community-filters">
-
       <h3 className="community-filters-title">
         Filters
       </h3>
 
       <div className="community-filter-dropdown">
-
         <button
           type="button"
           className="community-filter-trigger"
@@ -61,9 +58,7 @@ function Filters() {
             ))}
           </div>
         )}
-
       </div>
-
     </div>
   );
 }
