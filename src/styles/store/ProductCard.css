@@ -1,0 +1,261 @@
+/* Product Card */
+
+.product-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  color: var(--text);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+}
+
+
+/* Product Image */
+
+.product-card-image {
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+
+  background: #ffffff;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.product-card-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-card-image img {
+  transform: scale(1.035);
+}
+
+
+/* Product Information */
+
+.product-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 11px;
+  padding: 20px;
+}
+
+.product-card-category {
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.product-card-content h3 {
+  min-height: 44px;
+  margin: 0;
+
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.product-card:hover .product-card-content h3 {
+  color: var(--primary);
+}
+
+
+/* Rating */
+
+.product-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+
+  color: var(--text2);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.product-card-rating span:first-child {
+  display: inline-flex;
+  align-items: center;
+
+  color: #d49b32;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.product-card-rating .rating-value {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+
+/* Price And Cart */
+
+.product-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  gap: 10px;
+
+  margin-top: 7px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.product-card-price {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -0.5px;
+}
+
+.product-card-bottom button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 40px;
+  padding: 0 14px;
+
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+
+  background: var(--primary);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.product-card-bottom button:hover {
+  background: var(--hover);
+  border-color: var(--hover);
+  transform: translateY(-2px);
+}
+
+.product-card-bottom button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.product-card-bottom button span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+
+/* Quantity Control */
+
+.product-quantity-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-width: 108px;
+  height: 40px;
+  padding: 0 8px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: var(--surface);
+  color: var(--text);
+}
+
+.product-quantity-control button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 28px;
+  min-height: unset;
+  padding: 0;
+
+  border: none;
+  border-radius: 5px;
+
+  background: transparent;
+  color: var(--text);
+
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.product-quantity-control button:hover {
+  background: var(--border);
+  border-color: transparent;
+  color: var(--text);
+  transform: none;
+}
+
+.product-quantity-control button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.product-quantity-control span {
+  min-width: 16px;
+  text-align: center;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+}
