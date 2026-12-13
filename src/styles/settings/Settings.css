@@ -1,0 +1,71 @@
+.settings-page {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.settings-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100vh;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 0 38px 35px;
+  box-sizing: border-box;
+
+  background: var(--bg-primary);
+}
+
+/* TOP TWO CARDS */
+
+.settings-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.settings-top-grid > section {
+  min-width: 0;
+  min-height: 370px;
+  margin: 0;
+  padding: 30px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* THEME CARD */
+
+.settings-theme-card {
+  margin-top: 24px;
+}
+
+.settings-theme-card > section {
+  width: 100%;
+  min-height: auto;
+  margin: 0;
+  padding: 28px 32px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* SUBTLE INTERACTION */
+
+.settings-top-grid > section,
+.settings-theme-card > section {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.settings-top-grid > section:hover,
+.settings-theme-card > section:hover {
+  border-color: rgba(214, 40, 57, 0.4);
+}
