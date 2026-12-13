@@ -1,0 +1,204 @@
+.body-metric-display-card {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 270px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 25px;
+  box-sizing: border-box;
+
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.3s ease;
+}
+
+.body-metric-display-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.body-metric-display-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* CONTENT */
+
+.body-metric-display-card-content {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+/* HEADER */
+
+.body-metric-display-card-label {
+  color: var(--text2);
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.body-metric-display-card-date {
+  margin-top: 10px;
+
+  color: var(--text);
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* DIVIDER */
+
+.body-metric-display-card-divider {
+  width: 100%;
+  height: 1px;
+
+  margin: 20px 0;
+
+  background: var(--border);
+}
+
+/* PRIMARY METRICS */
+
+.body-metric-primary-values {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.body-metric-primary-item {
+  min-height: 115px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.body-metric-primary-item > span {
+  color: var(--text2);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.body-metric-primary-item strong {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+
+  color: var(--text);
+
+  font-size: clamp(25px, 2.5vw, 32px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.body-metric-primary-item small {
+  color: var(--primary);
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* FOOTER */
+
+.body-metric-display-card-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.body-metric-display-card-bottom p {
+  margin: 0;
+
+  color: var(--primary);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.body-metric-display-card-bottom span {
+  color: var(--text2);
+  font-size: 11px;
+}
+
+/* DELETE */
+
+.body-metric-display-card-delete {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--text2);
+
+  font-family: inherit;
+  font-size: 20px;
+
+  opacity: 0.6;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.body-metric-display-card:hover
+.body-metric-display-card-delete {
+  opacity: 1;
+}
+
+.body-metric-display-card-delete:hover {
+  color: var(--primary);
+  border-color: var(--border);
+  background: var(--bg);
+}
+
+.body-metric-display-card-delete:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  opacity: 1;
+}
