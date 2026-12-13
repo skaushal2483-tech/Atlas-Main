@@ -1,19 +1,13 @@
-import { useEffect, useMemo, useState, lazy, Suspense } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import Sidebar from "../components/shared/Sidebar";
 import DailyLogHeader from "../components/meals/DailyLogHeader";
 import NutritionSummary from "../components/meals/NutritionSummary";
+import NutritionTargets from "../components/meals/NutritionTargets";
 import MealList from "../components/meals/MealList";
+import AddMealModal from "../components/meals/AddMealModal";
 import { useTheme } from "../context/ThemeContext";
-
-const NutritionTargets = lazy(
-  () => import("../components/meals/NutritionTargets")
-);
-
-const AddMealModal = lazy(
-  () => import("../components/meals/AddMealModal")
-);
 
 
 import "../styles/meals/DailyMealLog.css";
@@ -221,7 +215,7 @@ function DailyMealLog() {
 
   return (
     <div className="daily-meal-log-page">
-      <Sidebar />
+      <Sidebar/>
 
       <main className="daily-meal-log-main">
         <div className="daily-meal-log-container">
@@ -265,26 +259,18 @@ function DailyMealLog() {
         </div>
       </main>
 
-      {isTargetsOpen && (
-        <Suspense>
-          <NutritionTargets
-            isOpen={isTargetsOpen}
-            targets={targets}
-            onSave={handleSaveTargets}
-            onClose={() => setIsTargetsOpen(false)}
-          />
-        </Suspense>
-      )}
+      <NutritionTargets
+        isOpen={isTargetsOpen}
+        targets={targets}
+        onSave={handleSaveTargets}
+        onClose={() => setIsTargetsOpen(false)}
+      />
 
-      {isAddMealOpen && (
-        <Suspense>
-          <AddMealModal
-            isOpen={isAddMealOpen}
-            onSave={handleAddMeal}
-            onClose={() => setIsAddMealOpen(false)}
-          />
-        </Suspense>
-      )}
+      <AddMealModal
+        isOpen={isAddMealOpen}
+        onSave={handleAddMeal}
+        onClose={() => setIsAddMealOpen(false)}
+      />
     </div>
   );
 }

@@ -76,3 +76,12 @@
     outline-offset: 3px;
 }
 
+.daily-meal-log-error {
+    margin: 20px 0 0;
+    padding: 14px 16px;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+}

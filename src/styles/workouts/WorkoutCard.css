@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: center;
 
-  background-color: var(--surface);
+  background: var(--card-bg, var(--bg));
   color: var(--text);
 
   border: 1px solid var(--border);
@@ -27,6 +27,7 @@
 .workout-card:hover {
   border-color: var(--primary);
   transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 .workout-card:focus-visible {

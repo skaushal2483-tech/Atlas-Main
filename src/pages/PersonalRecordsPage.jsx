@@ -1,17 +1,10 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "../components/shared/Sidebar";
 
-import PageHeader from "../components/shared/PageHeader"
+import PRHeader from "../components/personalRecords/PRHeader";
 import PRAddCard from "../components/personalRecords/PRAddCard";
 import PRDisplayCard from "../components/personalRecords/PRDisplayCard";
-
-const DeleteConfirmModal = lazy(
-  () => import("../components/shared/DeleteConfirmModal")
-);
-
-const PRModal = lazy(
-  () => import("../components/personalRecords/PRModal")
-);
+import PRModal from "../components/personalRecords/PRModal";
 
 import "../styles/personalRecords/PersonalRecordsPage.css";
 import { useTheme } from "../context/ThemeContext";
@@ -26,7 +19,6 @@ function PersonalRecordsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [recordToEdit, setRecordToEdit] = useState(null);
   const [hasLoaded, setHasLoaded] = useState(false);
-  const [recordToDelete, setRecordToDelete] = useState(null);
 
   useEffect(() => {
     try {
@@ -100,38 +92,24 @@ function PersonalRecordsPage() {
 
     if (!record) return;
 
-    setRecordToDelete(record);
-  };
-
-  const handleConfirmDelete = () => {
-    if (!recordToDelete) return;
-
-    setRecords((previousRecords) =>
-      previousRecords.filter(
-        (item) => item.id !== recordToDelete.id
-      )
+    const confirmed = window.confirm(
+      `Delete your ${record.exercise} personal record?`
     );
 
-    setRecordToDelete(null);
-  };
+    if (!confirmed) return;
 
-  const handleCloseDelete = () => {
-    setRecordToDelete(null);
+    setRecords((previousRecords) =>
+      previousRecords.filter((item) => item.id !== recordId)
+    );
   };
 
   return (
     <div className="pr-page">
-      <Sidebar />
+      <Sidebar/>
 
       <main className="pr-page-main">
         <div className="pr-page-container">
-          <PageHeader
-            eyebrow="YOUR FITNESS JOURNEY"
-            title="Personal"
-            highlight="Records"
-            description="Every milestone tells a story."
-          />
-
+          <PRHeader />
 
           <section className="pr-page-grid" aria-label="Personal records">
             <PRAddCard onClick={handleOpenCreate} />
@@ -148,26 +126,12 @@ function PersonalRecordsPage() {
         </div>
       </main>
 
-      {isModalOpen && (
-        <Suspense>
-          <PRModal
-            isOpen={isModalOpen}
-            onClose={handleCloseModal}
-            onSave={handleSave}
-            record={recordToEdit}
-          />
-        </Suspense>
-      )}
-
-      {recordToDelete && (
-        <Suspense fallback={null}>
-          <DeleteConfirmModal
-            isOpen={true}
-            onConfirm={handleConfirmDelete}
-            onClose={handleCloseDelete}
-          />
-        </Suspense>
-      )}
+      <PRModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        onSave={handleSave}
+        record={recordToEdit}
+      />
     </div>
   );
 }

@@ -1,48 +1,55 @@
-import { NavLink, Link, useLocation } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "../../context/ThemeContext";
 
 import "../../styles/shared/Sidebar.css";
 
 function Sidebar() {
-  const location = useLocation();
-
-  const isCartPage = location.pathname === "/cart";
-  const isPRPage = location.pathname === "/pr";
+  const { isDark, setIsDark } = useTheme();
 
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
         <Link to="/" aria-label="Go to ATLAS home">
-          <img src="/images/atlasLogo_Crimson.png" alt="ATLAS" />
+          <img
+            src="/images/atlasLogo_Crimson.png"
+            alt="ATLAS"
+          />
         </Link>
       </div>
 
       <nav className="sidebar-nav">
-        <NavLink
-          to="/dashboard"
-          className={({ isActive }) =>
-            isActive || isPRPage ? "active" : ""
-          }
-        >
-          {isPRPage ? "PRs" : "Dashboard"}
+        <NavLink to="/dashboard">
+          Dashboard
         </NavLink>
 
-        <NavLink to="/community">Community</NavLink>
-        <NavLink to="/exercises">Exercises</NavLink>
-        <NavLink to="/workouts">Workouts</NavLink>
-        <NavLink to="/meals">Meals</NavLink>
+        <NavLink to="/community">
+          Community
+        </NavLink>
 
         <NavLink
-          to="/store"
-          className={({ isActive }) =>
-            isActive || isCartPage ? "active" : ""
-          }
+          to="/exercises"
+          className={({ isActive }) => (isActive ? "active" : "")}
         >
-          {isCartPage ? "Cart" : "Store"}
+          Exercises
         </NavLink>
-        <NavLink to="/body-metrics">Metrics</NavLink>
-        <NavLink to="/progress">Progress</NavLink>
-        <NavLink to="/settings">Settings</NavLink>
+
+        <NavLink to="/workouts">
+          Workouts
+        </NavLink>
+
+        <NavLink to="/meals">
+          Meals
+        </NavLink>
+
+        <a>Progress</a>
+        <a>Membership</a>
+        <a>Settings</a>
       </nav>
+
+      <div className="sidebar-theme">
+        <ThemeToggle/>
+      </div>
     </aside>
   );
 }
