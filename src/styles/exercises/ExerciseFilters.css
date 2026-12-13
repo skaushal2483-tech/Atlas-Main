@@ -31,13 +31,6 @@
   letter-spacing: -0.2px;
 }
 
-.exercise-filters-caption {
-  color: var(--text2);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-
 .exercise-filters-controls {
   display: flex;
   align-items: flex-end;

@@ -18,7 +18,7 @@
     height: 100vh;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 36px 40px;
+    padding: 0 40px 36px;
     background: var(--bg);
     color: var(--text);
     box-sizing: border-box;

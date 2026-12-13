@@ -45,11 +45,25 @@ function ExerciseModal({ exercise, onClose }) {
       aria-modal="true"
       aria-labelledby="exercise-modal-title"
     >
-        <div className="exercise-modal-image"> <img
-          src={exercise.image}
-          alt={exercise.name}
-        />
+        <div className="exercise-modal-images">
+          <figure className="exercise-modal-image">
+            <img
+              src={exercise.image}
+              alt={`${exercise.name} - start position`}
+            />
+            <figcaption>START POSITION</figcaption>
+          </figure>
 
+          <figure className="exercise-modal-image">
+            <img
+              src={exercise.imageEnd || exercise.image}
+              alt={`${exercise.name} - end position`}
+            />
+            <figcaption>END POSITION</figcaption>
+          </figure>
+        </div>
+
+        <div className="exercise-modal-category-row">
           <span className="exercise-modal-category">
             {exercise.category}
           </span>

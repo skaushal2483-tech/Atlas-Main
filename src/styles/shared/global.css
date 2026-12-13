@@ -40,9 +40,7 @@ body {
 
 .sidebar,
 .dashboard,
-.dashboard-main,
-.dashboard-header,
-.theme-toggle {
+.dashboard-main {
   transition:
     background-color 0.5s ease,
     color 0.5s ease,

@@ -1,22 +1,23 @@
 import Sidebar from "../components/shared/Sidebar";
-import Header from "../components/dashboard/Header";
 import StatsCards from "../components/dashboard/StatsCards";
 import PersonalRecords from "../components/dashboard/PersonalRecords";
 import Metrics from "../components/dashboard/Metrics";
+import PageHeader from "../components/shared/PageHeader";
 
 import "../styles/dashboard/Dashboard.css";
-import { useTheme } from "../context/ThemeContext";
-
 
 function Dashboard() {
-  const { isDark, setIsDark } = useTheme();
-
   return (
     <div className="dashboard">
-      <Sidebar/>
+      <Sidebar />
 
       <main className="dashboard-main">
-        <Header />
+        <PageHeader
+          eyebrow="YOUR FITNESS JOURNEY"
+          title="Your Fitness"
+          highlight="Dashboard"
+          description="Track your progress, celebrate your achievements, and keep getting stronger."
+        />
 
         <Metrics />
 

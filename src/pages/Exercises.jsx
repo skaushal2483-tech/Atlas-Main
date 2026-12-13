@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
-
+import { useEffect, useMemo, useState, lazy, Suspense } from "react";
 import Sidebar from "../components/shared/Sidebar";
-import ExerciseHeader from "../components/exercises/ExerciseHeader";
+import PageHeader from "../components/shared/PageHeader";
 import ExerciseSearch from "../components/exercises/ExerciseSearch";
 import ExerciseFilters from "../components/exercises/ExerciseFilters";
 import ExerciseCard from "../components/exercises/ExerciseCard";
-import ExerciseModal from "../components/exercises/ExerciseModal";
+import Pagination from "../components/shared/Pagination";
+
+const ExerciseModal = lazy(
+  () => import("../components/exercises/ExerciseModal")
+);
 
 import "../styles/exercises/Exercises.css";
 import { useTheme } from "../context/ThemeContext";
@@ -22,6 +25,10 @@ function Exercises() {
   const [difficulty, setDifficulty] = useState("All");
   const [equipment, setEquipment] = useState("All");
   const [selectedExercise, setSelectedExercise] = useState(null);
+
+  // Pagination
+  const [currentPage, setCurrentPage] = useState(1);
+  const exercisesPerPage = 12;
 
   useEffect(() => {
     const fetchExercises = async () => {
@@ -79,6 +86,21 @@ function Exercises() {
     });
   }, [exercises, input, category, difficulty, equipment]);
 
+  // Calculate pagination
+  const totalPages = Math.ceil(
+    filteredExercises.length / exercisesPerPage
+  );
+
+  const currentExercises = filteredExercises.slice(
+    (currentPage - 1) * exercisesPerPage,
+    currentPage * exercisesPerPage
+  );
+
+  // Reset to first page when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [input, category, difficulty, equipment]);
+
   const resetFilters = () => {
     setInput("");
     setCategory("All");
@@ -92,9 +114,17 @@ function Exercises() {
 
       <main className="exercises-main">
         <div className="exercises-container">
-          <ExerciseHeader
-            exerciseCount={filteredExercises.length}
-            totalCount={exercises.length}
+          <PageHeader
+            eyebrow="THE ART OF GETTING STRONGER"
+            title="Exercise"
+            highlight="Library"
+            description={
+              <>
+                A curated collection of movements to build strength,
+                <br className="page-header-desktop-break" />
+                master your technique, and push your limits.
+              </>
+            }
           />
 
           <section
@@ -138,19 +168,27 @@ function Exercises() {
               </p>
             </div>
           ) : filteredExercises.length > 0 ? (
-            <div className="exercises-grid">
-              {filteredExercises.map((exercise) => (
-                <ExerciseCard
-                  key={exercise.id}
-                  exercise={exercise}
-                  onClick={setSelectedExercise}
-                />
-              ))}
-            </div>
+            <>
+              <div className="exercises-grid">
+                {currentExercises.map((exercise) => (
+                  <ExerciseCard
+                    key={exercise.id}
+                    exercise={exercise}
+                    onClick={setSelectedExercise}
+                  />
+                ))}
+              </div>
+
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+              />
+            </>
           ) : (
             <div className="exercises-empty">
               <span className="exercises-empty-icon" aria-hidden="true">
-                &#9906;
+                ⌕
               </span>
 
               <h3>No exercises found</h3>
@@ -168,10 +206,14 @@ function Exercises() {
         </div>
       </main>
 
-      <ExerciseModal
-        exercise={selectedExercise}
-        onClose={() => setSelectedExercise(null)}
-      />
+      {selectedExercise && (
+        <Suspense>
+          <ExerciseModal
+            exercise={selectedExercise}
+            onClose={() => setSelectedExercise(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

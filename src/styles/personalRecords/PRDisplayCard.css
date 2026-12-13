@@ -42,12 +42,6 @@
 
 } 
 
-.pr-display-card:hover::before {
-  left: 0;
-  right: 0;
-  opacity: 1;
-}
-
 .pr-display-card:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 4px;

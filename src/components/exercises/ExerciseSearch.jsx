@@ -2,7 +2,7 @@ import "../../styles/exercises/ExerciseSearch.css";
 
 function ExerciseSearch({ input, setInput }) {
   return (<div className="exercise-search"> <span className="exercise-search-icon" aria-hidden="true">
-    ⚲ </span>
+    ⌕ </span>
 
     <input
       type="text"
