@@ -1,15 +1,14 @@
-.exercise-header {
+.page-header {
   width: 100%;
   box-sizing: border-box;
   margin: 0 0 40px;
-  padding: 30px 20px 34px;
+  padding: 70px 20px 34px;
   border-bottom: 1px solid var(--border);
   color: var(--text);
   text-align: center;
 }
 
-
-.exercise-header-eyebrow {
+.page-header-eyebrow {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -22,15 +21,14 @@
   line-height: 1.6;
 }
 
-.exercise-header-eyebrow-line {
+.page-header-eyebrow-line {
   width: 25px;
   height: 1px;
   background: var(--primary);
   opacity: 0.8;
 }
 
-
-.exercise-header-title {
+.page-header-title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -43,14 +41,12 @@
   line-height: 1.08;
 }
 
-.exercise-header-title-second {
+.page-header-title-highlight {
   margin-left: 14px;
   color: var(--primary);
 }
 
-
-
-.exercise-header-description {
+.page-header-description {
   max-width: 490px;
   margin: 23px auto 0;
   color: var(--text2);
@@ -60,8 +56,7 @@
   line-height: 2;
 }
 
-
-.exercise-header-divider {
+.page-header-divider {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,13 +64,13 @@
   margin-top: 29px;
 }
 
-.exercise-header-divider-line {
+.page-header-divider-line {
   width: 28px;
   height: 1px;
   background: var(--border);
 }
 
-.exercise-header-divider-mark {
+.page-header-divider-mark {
   width: 6px;
   height: 6px;
   border: 1px solid var(--primary);

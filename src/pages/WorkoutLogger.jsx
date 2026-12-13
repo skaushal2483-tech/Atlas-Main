@@ -1,23 +1,35 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
+
 import Sidebar from "../components/shared/Sidebar";
+import PageHeader from "../components/shared/PageHeader";
 import WorkoutStats from "../components/workouts/WorkoutStats";
 import AddWorkoutCard from "../components/workouts/AddWorkoutCard";
 import WorkoutCard from "../components/workouts/WorkoutCard";
-import WorkoutModal from "../components/workouts/WorkoutModal";
-import "../styles/workouts/WorkoutLogger.css";
-import { useTheme } from "../context/ThemeContext";
+import Pagination from "../components/shared/Pagination";
 
+const DeleteConfirmModal = lazy(
+  () => import("../components/shared/DeleteConfirmModal")
+);
+
+const WorkoutModal = lazy(
+  () => import("../components/workouts/WorkoutModal")
+);
+
+import "../styles/workouts/WorkoutLogger.css";
 
 const STORAGE_KEY = "atlas_workout_logs";
 
 function WorkoutLogger() {
-  const { isDark, setIsDark } = useTheme();
-
   const [workouts, setWorkouts] = useState([]);
   const [hasLoadedWorkouts, setHasLoadedWorkouts] = useState(false);
 
   const [isWorkoutModalOpen, setIsWorkoutModalOpen] = useState(false);
   const [workoutToEdit, setWorkoutToEdit] = useState(null);
+
+  const [workoutToDelete, setWorkoutToDelete] = useState(null);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const workoutsPerPage = 11;
 
   useEffect(() => {
     try {
@@ -77,29 +89,38 @@ function WorkoutLogger() {
       return [savedWorkout, ...previousWorkouts];
     });
 
+    setCurrentPage(1);
     handleCloseWorkoutModal();
   };
 
   const handleDeleteWorkout = (workoutId) => {
-    const workoutToDelete = workouts.find(
-      (workout) => workout.id === workoutId
+    const workout = workouts.find(
+      (item) => item.id === workoutId
     );
 
+    if (!workout) return;
+
+    setWorkoutToDelete(workout);
+  };
+
+  const handleConfirmDelete = () => {
     if (!workoutToDelete) return;
 
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${workoutToDelete.name}"?`
-    );
-
-    if (!confirmed) return;
-
     setWorkouts((previousWorkouts) =>
-      previousWorkouts.filter((workout) => workout.id !== workoutId)
+      previousWorkouts.filter(
+        (workout) => workout.id !== workoutToDelete.id
+      )
     );
 
-    if (workoutToEdit?.id === workoutId) {
+    if (workoutToEdit?.id === workoutToDelete.id) {
       handleCloseWorkoutModal();
     }
+
+    setWorkoutToDelete(null);
+  };
+
+  const handleCloseDelete = () => {
+    setWorkoutToDelete(null);
   };
 
   const getWorkoutTimestamp = (dateString) => {
@@ -134,37 +155,34 @@ function WorkoutLogger() {
     );
   });
 
+  const totalPages = Math.ceil(
+    sortedWorkouts.length / workoutsPerPage
+  );
+
+  const currentWorkouts = sortedWorkouts.slice(
+    (currentPage - 1) * workoutsPerPage,
+    currentPage * workoutsPerPage
+  );
+
+  useEffect(() => {
+    if (currentPage > totalPages && totalPages > 0) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
   return (
     <div className="workout-logger-page">
-      <Sidebar/>
+      <Sidebar />
 
       <main className="workout-logger-main">
         <div className="workout-logger-container">
 
-          <header className="workout-logger-header">
-            <p className="workout-logger-eyebrow">
-              <span className="workout-logger-eyebrow-line" />
-              YOUR FITNESS JOURNEY
-              <span className="workout-logger-eyebrow-line" />
-            </p>
-
-            <h1 className="workout-logger-title">
-              Carry Your
-              <span className="workout-logger-title-accent">
-                Ambition.
-              </span>
-            </h1>
-
-            <p className="workout-logger-subtitle">
-              Every rep counts. Keep showing up.
-            </p>
-
-            <div className="workout-logger-divider">
-              <span className="workout-logger-divider-line" />
-              <span className="workout-logger-divider-mark" />
-              <span className="workout-logger-divider-line" />
-            </div>
-          </header>
+          <PageHeader
+            eyebrow="YOUR FITNESS JOURNEY"
+            title="Carry Your"
+            highlight="Ambition."
+            description="Every rep counts. Keep showing up."
+          />
 
           <section className="workout-logger-overview">
             <WorkoutStats workouts={workouts} />
@@ -192,7 +210,7 @@ function WorkoutLogger() {
             <div className="workout-logger-grid">
               <AddWorkoutCard onClick={handleOpenCreateModal} />
 
-              {sortedWorkouts.map((workout) => (
+              {currentWorkouts.map((workout) => (
                 <WorkoutCard
                   key={workout.id}
                   workout={workout}
@@ -202,16 +220,35 @@ function WorkoutLogger() {
               ))}
             </div>
 
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+            />
           </section>
         </div>
       </main>
 
-      <WorkoutModal
-        isOpen={isWorkoutModalOpen}
-        onClose={handleCloseWorkoutModal}
-        onSave={handleSaveWorkout}
-        workout={workoutToEdit}
-      />
+      {isWorkoutModalOpen && (
+        <Suspense>
+          <WorkoutModal
+            isOpen={isWorkoutModalOpen}
+            onClose={handleCloseWorkoutModal}
+            onSave={handleSaveWorkout}
+            workout={workoutToEdit}
+          />
+        </Suspense>
+      )}
+
+      {workoutToDelete && (
+        <Suspense fallback={null}>
+          <DeleteConfirmModal
+            isOpen={true}
+            onConfirm={handleConfirmDelete}
+            onClose={handleCloseDelete}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

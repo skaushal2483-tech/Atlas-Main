@@ -14,15 +14,6 @@
 }
 
 
-.your-journey-eyebrow {
-  color: var(--primary);
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 3px;
-  line-height: 1.6;
-}
-
-
 .your-journey-title {
   margin: 15px 0 0;
   color: var(--text);

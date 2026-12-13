@@ -25,7 +25,7 @@ function Hero() {
         loop
         playsInline
       >
-        <source src="/videos/HeroDark.mp4" type="video/mp4" />
+        <source src="https://res.cloudinary.com/faxly6vc/video/upload/v1787239805/atlas_light.mp4" type="video/mp4" />
       </video>
 
       <div className="hero-overlay"></div>

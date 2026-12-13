@@ -25,14 +25,7 @@ function DayLogCard({ log, onClick, onDelete }) {
 
   const handleDelete = (event) => {
     event.stopPropagation();
-
-    const confirmed = window.confirm(
-      `Delete the meal log for ${formattedDate}? This cannot be undone.`
-    );
-
-    if (confirmed) {
-      onDelete?.(log.date);
-    }
+    onDelete?.(log.date);
   };
 
   return (
