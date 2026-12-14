@@ -1,0 +1,102 @@
+/* Store Banner */
+
+/* Store Banner */
+
+.store-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  aspect-ratio: 2048 / 640;
+  min-height: unset;
+
+  padding: 38px 48px;
+  margin-bottom: 38px;
+
+  background-color: #111;
+  background-image: url("/images/store.png");
+
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Content */
+
+.store-banner-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.store-banner-label {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin-bottom: 16px;
+}
+
+.store-banner-content h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(30px, 3vw, 43px);
+  font-weight: 850;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+}
+
+.store-banner-content h2 span {
+  color: var(--primary);
+}
+
+.store-banner-content p {
+  margin: 13px 0 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Product Card */
+
+.store-floating-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 22px;
+  padding: 10px 15px;
+
+  background: rgba(15, 15, 15, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  backdrop-filter: blur(8px);
+
+  transition: border-color 0.2s ease;
+}
+
+.store-floating-card:hover {
+  border-color: var(--primary);
+}
+
+.store-floating-card strong {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 850;
+}
+
+.store-floating-card span {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}

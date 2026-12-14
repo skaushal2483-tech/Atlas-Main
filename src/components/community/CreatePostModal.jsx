@@ -1,0 +1,107 @@
+function CreatePostModal({
+  currentUser,
+  content,
+  setContent,
+  category,
+  setCategory,
+  categories,
+  onSubmit,
+  onClose,
+}) {
+  const userName = currentUser?.name || "Atlas Member";
+  const initial = userName.charAt(0).toUpperCase();
+
+  return (
+    <div
+      className="create-post-modal-overlay"
+      onClick={onClose}
+    >
+      <div
+        className="create-post-modal"
+        onClick={(event) => event.stopPropagation()}
+      >
+        {/* Modal Header */}
+        <div className="create-post-modal-header">
+          <h2>Create a Post</h2>
+
+          <button
+            type="button"
+            className="create-post-close"
+            onClick={onClose}
+            aria-label="Close modal"
+          >
+            ×
+          </button>
+        </div>
+
+        <form onSubmit={onSubmit}>
+          {/* User Information */}
+          <div className="create-post-user">
+            <div className="create-post-user-avatar">
+              {initial}
+            </div>
+
+            <span>{userName}</span>
+          </div>
+
+          {/* Post Content */}
+          <div className="create-post-textarea-wrapper">
+            <textarea
+              className="create-post-textarea"
+              placeholder="What's on your mind? Share your fitness journey..."
+              value={content}
+              onChange={(event) =>
+                setContent(event.target.value)
+              }
+              maxLength={1000}
+              required
+            />
+
+            <div className="create-post-character-count">
+              {content.length}/1000
+            </div>
+          </div>
+
+          {/* Category Radio Buttons */}
+          <div className="create-post-category-section">
+            <label className="create-post-category-label">
+              Choose a category
+            </label>
+
+            <div className="create-post-category-options">
+              {categories.map((item) => (
+                <label
+                  key={item}
+                  className={`create-post-radio-option ${
+                    category === item ? "selected" : ""
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="postCategory"
+                    value={item}
+                    checked={category === item}
+                    onChange={() => setCategory(item)}
+                  />
+
+                  <span>{item}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            className="create-post-submit"
+            disabled={!content.trim()}
+          >
+            Publish Post
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export default CreatePostModal;
