@@ -1,0 +1,80 @@
+.goal-overview {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* HEADING */
+.goal-overview .progress-section-heading {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.goal-overview .progress-section-heading > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.goal-overview .progress-section-heading span {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.goal-overview .progress-section-heading h2 {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 26px;
+}
+
+/* CARDS */
+.goal-overview-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.goal-overview-card {
+  min-height: 135px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  padding: 22px;
+  box-sizing: border-box;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  transition: 0.25s ease;
+}
+
+.goal-overview-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.goal-overview-label {
+  color: var(--text2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.goal-overview-card h3 {
+  margin: 14px 0 0;
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 700;
+}

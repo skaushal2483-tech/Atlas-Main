@@ -1,0 +1,250 @@
+.body-metric-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(5px);
+
+  overflow-y: auto;
+}
+
+/* MODAL */
+
+.body-metric-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 680px;
+  max-height: calc(100vh - 40px);
+
+  padding: 42px 40px;
+  box-sizing: border-box;
+
+  overflow-y: auto;
+
+  background: var(--card);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  animation: body-metric-modal-appear 0.22s ease-out;
+}
+
+@keyframes body-metric-modal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* HEADER */
+
+.body-metric-modal-header {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+
+  margin-bottom: 36px;
+  padding: 0 25px;
+
+  text-align: center;
+}
+
+.body-metric-modal-heading {
+  width: 100%;
+}
+
+.body-metric-modal-eyebrow {
+  display: block;
+
+  color: var(--primary);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.body-metric-modal-header h2 {
+  margin: 13px 0 0;
+
+  color: var(--text);
+
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.body-metric-modal-close {
+  position: absolute;
+  top: 0;
+  right: -12px;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--text2);
+
+  font-family: inherit;
+  font-size: 21px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.body-metric-modal-close:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* FORM */
+
+.body-metric-modal-form {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 22px;
+  row-gap: 25px;
+}
+
+.body-metric-modal-field {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* INPUTS */
+
+.body-metric-modal-field input {
+  width: 100%;
+  min-height: 58px;
+
+  padding: 15px 17px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--text);
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition: border-color 0.2s ease;
+}
+
+.body-metric-modal-field input::placeholder {
+  color: var(--text2);
+  opacity: 0.8;
+}
+
+.body-metric-modal-field input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.body-metric-modal-field input[type="date"] {
+  color-scheme: light dark;
+}
+
+.body-metric-modal-field input[type="number"]::-webkit-inner-spin-button,
+.body-metric-modal-field input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.body-metric-modal-field input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* DATE */
+
+.body-metric-modal-field:has(input[type="date"]) {
+  grid-column: 1 / -1;
+}
+
+/* ERROR */
+
+.body-metric-modal-error {
+  grid-column: 1 / -1;
+
+  margin: 0;
+
+  color: var(--primary);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* BUTTON */
+
+.body-metric-modal-actions {
+  grid-column: 1 / -1;
+
+  display: flex;
+  justify-content: center;
+
+  margin-top: 8px;
+}
+
+.body-metric-modal-save {
+  width: 100%;
+  max-width: 280px;
+  min-height: 54px;
+
+  padding: 15px 20px;
+
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+
+  background: var(--primary);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.body-metric-modal-save:hover {
+  background: var(--hover);
+  transform: translateY(-1px);
+}
+
+/* FOCUS */
+
+.body-metric-modal-close:focus-visible,
+.body-metric-modal-save:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
